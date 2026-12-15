@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beka Otel — Rezervasyon</title>
+    <meta name="description" content="Beka Otel mini otel rezervasyon sistemi: oda arama, rezervasyon, sorgulama ve yönetici paneli.">
+    <meta name="theme-color" content="#330072">
+    <link rel="icon" href="web/img/simge.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400..700&family=Onest:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="web/css/temel.css">
+    <link rel="stylesheet" href="web/css/uygulama.css">
+    <link rel="stylesheet" href="web/css/konuk.css">
+</head>
+<body class="tema-acik">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
+    <symbol id="i-yaprak" viewBox="0 0 32 32">
+        <path d="M16 27C7.5 21.5 3 16 3 10.6 3 6.6 6 4 9.4 4c2.8 0 5.1 1.7 6.6 4.2C17.5 5.700 19.8 4 22.600 4 26 4 29 6.600 29 10.600 29 16 24.500 21.500 16 27Z" fill="currentColor"/>
+        <path d="M16 9.500V31" stroke="var(--yaprak-damar, #F3B33E)" stroke-width="1.800" fill="none" stroke-linecap="round"/>
+        <path d="M16 15l-4.500-3.500M16 15l4.500-3.500M16 20l-5-3.800M16 20l5-3.800" stroke="var(--yaprak-damar, #F3B33E)" stroke-width="1.300" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-zil" viewBox="0 0 64 64">
+        <rect x="29" y="8" width="6" height="7" fill="currentColor"/>
+        <rect x="25" y="5" width="14" height="4" fill="currentColor"/>
+        <path d="M10 44a22 22 0 0 1 44 0Z" fill="currentColor"/>
+        <rect x="5" y="46" width="54" height="7" fill="var(--zil-taban, #EC5F0A)"/>
+        <path d="M19 36a14 14 0 0 1 8-10" stroke="var(--zil-parlak, #330072)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-anahtar" viewBox="0 0 96 48">
+        <circle cx="14" cy="24" r="11" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="M25 24h36M49 24v9M57 24v7" stroke="currentColor" stroke-width="5" fill="none"/>
+        <path d="M61 24h6" stroke="currentColor" stroke-width="2"/>
+        <path d="M67 14h20l6 10-6 10H67Z" fill="var(--anahtarlik, #F3B33E)" stroke="currentColor" stroke-width="2"/>
+        <circle cx="72.500" cy="24" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.200" fill="none"/>
+    </symbol>
+</svg>
+
+<div id="yukleme" class="yukleme koyu-blok" role="status" aria-live="polite">
+    <div class="yukleme__ic">
+        <svg class="yukleme__zil" aria-hidden="true"><use href="#i-zil"/></svg>
+        <p class="yukleme__marka">Beka Otel</p>
+        <p class="yukleme__durum" id="yukleme-durum">Resepsiyon hazırlanıyor</p>
+        <ol class="yukleme__adimlar" aria-hidden="true">
+            <li data-adim="1">Python</li>
+            <li data-adim="2">Çekirdek</li>
+            <li data-adim="3">Kayıtlar</li>
+        </ol>
+        <div id="yukleme-hata" class="yukleme__hata" hidden>
+            <p id="yukleme-hata-metin"></p>
+            <button type="button" class="dugme dugme--altin" id="yukleme-yeniden">Yeniden dene</button>
+        </div>
+        <p class="yukleme__not">İlk açılış birkaç saniye sürer: Python yorumlayıcısı tarayıcınıza iniyor.</p>
+    </div>
+</div>
+
+<main id="gorunum-karsilama" class="karsilama" data-gorunum="karsilama" hidden>
+    <section class="karsilama__sol">
+        <div class="manzara" hidden><span>BEKA OTEL &nbsp; / &nbsp; 01</span><strong aria-live="polite">Havuz terası</strong></div>
+        <h1 class="otel-imza">Beka<small>Otel</small></h1>
+    </section>
+    <section class="karsilama__sag">
+        <nav class="karsilama__nav" aria-label="Site">
+            <a href="#odalar">Odalarımız</a>
+            <a href="#sorgu">Rezervasyonlarım</a>
+            <a href="#yonetici">Yönetici girişi</a>
+        </nav>
+        <form class="konaklama" id="hizli-ara">
+            <p class="otel-bilgi" id="otel-ozeti"></p>
+            <h2>Ne zaman<br><em>geliyorsunuz?</em></h2>
+            <fieldset class="oda-secimi">
+                <legend>Oda tercihi</legend>
+                <div></div>
+            </fieldset>
+            <div class="tarihler">
+                <label>Giriş tarihi<input type="date" name="giris" required></label>
+                <label>Çıkış tarihi<input type="date" name="cikis" required></label>
+            </div>
+            <div class="konuk">
+                <label for="kac-kisi">Kişi sayısı</label>
+                <button type="button" data-fark="-1" aria-label="Kişi sayısını azalt">−</button>
+                <input type="number" id="kac-kisi" name="kisi_sayisi" min="1" max="10" value="2" required>
+                <button type="button" data-fark="1" aria-label="Kişi sayısını artır">+</button>
+            </div>
+            <button class="oda-bul" type="submit">Uygun Odaları Göster <span aria-hidden="true">→</span></button>
+            <output id="gece-ozeti" aria-live="polite"></output>
+        </form>
+        <footer class="karsilama__alt">
+            <div><a href="proje.html">Proje hakkında</a>
+                <a href="#" data-repo-baglantisi hidden>GitHub</a>
+                <button type="button" data-demo-sifirla>Demoyu sıfırla</button>
+            </div>
+            <p>Demo kayıtları bu tarayıcıda kalır. Örnek bilgiler kullanın.</p>
+        </footer>
+    </section>
+</main>
+
+<div id="gorunum-musteri" class="musteri" data-gorunum="musteri" hidden>
+    <header class="m-ust">
+        <a class="marka" href="#karsilama"><svg aria-hidden="true"><use href="#i-yaprak"/></svg>Beka Otel</a>
+        <nav class="m-sekmeler" aria-label="Müşteri paneli">
+            <button type="button" data-m-sekme="odalar">Odalarımız</button>
+            <button type="button" data-m-sekme="ara" aria-current="page">Uygun Oda Ara</button>
+            <button type="button" data-m-sekme="sorgu">Rezervasyonlarım</button>
+        </nav>
+        <div class="konuk-islemleri"><a class="m-ust__geri" href="#karsilama">Ana Sayfa</a></div>
+    </header>
+
+    <main class="m-ana">
+
+        <section data-m-panel="ara">
+            <ol class="adimlar" id="m-adimlar" aria-label="Rezervasyon adımları">
+                <li data-adim="ara" aria-current="step"><span class="rakam">1</span> Oda seçimi</li>
+                <li data-adim="bilgi"><span class="rakam">2</span> Bilgileriniz</li>
+                <li data-adim="onay"><span class="rakam">3</span> Onay</li>
+                <li data-adim="bilet"><span class="rakam">4</span> Rezervasyonunuz</li>
+            </ol>
+
+            <div data-m-adim="ara" class="oda-arama">
+                <aside class="arama-paneli">
+                <div class="m-baslik">
+                    <h1>Konaklamanız</h1>
+
+                </div>
+                <form id="form-ara" class="ara-formu" novalidate>
+                    <label class="alan"><span>Giriş tarihi</span><input type="date" name="giris" required></label>
+                    <label class="alan"><span>Çıkış tarihi</span><input type="date" name="cikis" required></label>
+                    <label class="alan alan--dar"><span>Kişi sayısı</span><input type="number" name="kisi_sayisi" min="1" max="10" value="2" inputmode="numeric"></label>
+                    <label class="alan"><span>Oda tipi</span><select name="oda_tipi" data-oda-tipleri></select></label>
+                    <label class="alan alan--dar"><span>En az (TL / gece)</span><input type="text" name="min_fiyat" inputmode="numeric" placeholder="—"></label>
+                    <label class="alan alan--dar"><span>En çok (TL / gece)</span><input type="text" name="max_fiyat" inputmode="numeric" placeholder="—"></label>
+                    <button type="submit" class="dugme">Uygun Oda Ara</button>
+                </form>
+                <div class="sureler" role="group" aria-label="Giriş tarihinden itibaren konaklama süresi">
+                    <strong>Konaklama</strong>
+                    <button type="button" data-sure="1">1 gece</button>
+                    <button type="button" data-sure="2">2 gece</button>
+                    <button type="button" data-sure="3">3 gece</button>
+                    <button type="button" data-sure="7">7 gece</button>
+                </div>
+                <div class="ileti" id="ara-hata" role="alert" hidden></div>
+                </aside>
+                <div id="ara-sonuc" class="ara-sonuc" aria-live="polite"></div>
+            </div>
+
+            <div data-m-adim="bilgi" hidden>
+                <div class="iki-sutun">
+                    <div>
+                        <div class="m-baslik m-baslik--kucuk">
+                            <h2>Rezervasyon kimin adına?</h2>
+                            <p>Konaklayacak kişinin iletişim bilgilerini girin.</p>
+                        </div>
+                        <form id="form-musteri" class="dikey-form" novalidate>
+                            <label class="alan"><span>Ad</span><input type="text" name="ad" autocomplete="given-name" required></label>
+                            <label class="alan"><span>Soyad</span><input type="text" name="soyad" autocomplete="family-name" required></label>
+                            <label class="alan"><span>Telefon numarası</span><input type="tel" name="telefon" autocomplete="tel" placeholder="05XX XXX XX XX" required></label>
+                            <div class="ileti" id="musteri-hata" role="alert" hidden></div>
+                            <div class="dugme-sirasi">
+                                <button type="button" class="dugme dugme--cizgi" data-m-git="ara">Geri</button>
+                                <button type="submit" class="dugme">Özeti Gör</button>
+                            </div>
+                        </form>
+                    </div>
+                    <aside class="fis" id="bilgi-ozet" aria-label="Seçilen oda ve fiyat"></aside>
+                </div>
+            </div>
+
+            <div data-m-adim="onay" hidden>
+                <div class="iki-sutun">
+                    <div>
+                        <div class="m-baslik m-baslik--kucuk">
+                            <h2>Her şey doğru mu?</h2>
+                            <p>Onayladığınızda oda bu tarihler için size ayrılır ve rezervasyon numaranız oluşturulur.</p>
+                        </div>
+                        <dl class="kunye" id="onay-musteri"></dl>
+                        <div class="ileti" id="onay-hata" role="alert" hidden></div>
+                        <div class="dugme-sirasi">
+                            <button type="button" class="dugme dugme--cizgi" data-m-git="bilgi">Geri</button>
+                            <button type="button" class="dugme" id="onayla">Rezervasyonu Onayla</button>
+                        </div>
+                    </div>
+                    <aside class="fis" id="onay-ozet" aria-label="Rezervasyon özeti"></aside>
+                </div>
+            </div>
+
+            <div data-m-adim="bilet" hidden>
+                <div class="m-baslik m-baslik--kucuk">
+                    <h2>Odanız ayrıldı.</h2>
+                    <p id="bilet-aciklama">Rezervasyon numaranızı not edin; sorgulama ve iptal için gerekecek.</p>
+                </div>
+                <div id="bilet-alani"></div>
+                <div class="dugme-sirasi">
+                    <button type="button" class="dugme dugme--cizgi" id="yeni-arama">Yeni Arama</button>
+                    <button type="button" class="dugme dugme--mor" id="bileti-sorgula">Rezervasyonumu Görüntüle</button>
+                </div>
+            </div>
+        </section>
+
+        <section data-m-panel="odalar" hidden>
+            <div class="m-baslik">
+                <h1>Odalarımız</h1>
+                <p>Bir kişi için tek gece seçin. Dolu geceler × ile işaretli. Farklı tarihler veya kişi sayısı için Uygun Oda Ara bölümünü kullanın.</p>
+            </div>
+            <form id="form-oda-filtre" class="ara-formu ara-formu--dar" novalidate>
+                <label class="alan"><span>Oda tipi</span><select name="oda_tipi" data-oda-tipleri></select></label>
+                <label class="alan alan--dar"><span>En az (TL / gece)</span><input type="text" name="min_fiyat" inputmode="numeric" placeholder="—"></label>
+                <label class="alan alan--dar"><span>En çok (TL / gece)</span><input type="text" name="max_fiyat" inputmode="numeric" placeholder="—"></label>
+                <button type="submit" class="dugme dugme--mor">Süz</button>
+            </form>
+            <div class="ileti" id="oda-filtre-hata" role="alert" hidden></div>
+            <div id="oda-izgara" class="oda-izgara"></div>
+        </section>
+
+        <section data-m-panel="sorgu" hidden>
+            <div class="bilet-ara">
+                <div class="sorgu-formu">
+                    <div class="m-baslik">
+                        <h1>Rezervasyonlarım</h1>
+                        <p>Üyelik gerekmez. Bu tarayıcıda yaptığınız rezervasyonun numarasını girin.</p>
+                    </div>
+                    <form id="form-sorgu" novalidate>
+                        <label class="alan"><span>Rezervasyon numarası</span>
+                            <input type="text" name="rezervasyon_no" placeholder="BEK-2026-0001" autocomplete="off" autocapitalize="characters" aria-describedby="sorgu-hata">
+                        </label>
+                        <button type="submit" class="dugme">Biletimi Göster</button>
+                    </form>
+                    <div class="ileti" id="sorgu-hata" role="alert" hidden></div>
+                    <button type="button" id="son-bilet" hidden>Son oluşturduğum bileti aç</button>
+                    <div class="bilet-yardim">
+                        <details><summary>Numaramı nerede bulabilirim?</summary>
+                            <p>Onay ekranındaki biletin üst kısmında BEK ile başlayan numarayı kullanın.</p>
+                        </details>
+                        <details><summary>Rezervasyonumu nasıl iptal ederim?</summary>
+                            <p>Aktif biletinizi açın. Ücret dökümünün altındaki iptal düğmesini seçip işlemi onaylayın.</p>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="sorgu-sag">
+                    <div class="sorgu-karsilama">
+                        <div class="sorgu-karsilama__yazi">
+                            <h2>Biletiniz yanınızda mı?</h2>
+                            <p>Rezervasyon numaranızı girin; biletiniz, fiyat dökümü ve iptal seçeneği burada açılır.</p>
+                        </div>
+                        <div class="oda-resmi resim-4" aria-hidden="true"></div>
+                    </div>
+                    <div id="sorgu-sonuc" aria-live="polite" tabindex="-1"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<main id="gorunum-yonetici-giris" class="y-giris" data-gorunum="yonetici-giris" hidden>
+    <div class="y-giris__kutu">
+        <a class="marka" href="#karsilama"><svg aria-hidden="true"><use href="#i-yaprak"/></svg>Beka Otel</a>
+        <p class="etiket">Yalnızca personel</p>
+        <h1>Yönetici<br>Girişi</h1>
+        <form id="form-giris" class="dikey-form" novalidate>
+            <label class="alan"><span>Kullanıcı adı</span><input type="text" name="kullanici_adi" autocomplete="username" autocapitalize="none" required></label>
+            <label class="alan"><span>Şifre</span><input type="password" name="sifre" autocomplete="current-password" required></label>
+            <div class="ileti" id="giris-hata" role="alert" hidden></div>
+            <div class="dugme-sirasi">
+                <a class="dugme dugme--cizgi" href="#karsilama">Ana Sayfa</a>
+                <button type="submit" class="dugme dugme--altin">Giriş Yap</button>
+            </div>
+        </form>
+        <p class="y-giris__ipucu">Demo girişi: <span class="rakam">admin</span> / <span class="rakam">beka2026</span></p>
+    </div>
+    <svg class="y-giris__zil" aria-hidden="true"><use href="#i-zil"/></svg>
+</main>
+
+<div id="gorunum-yonetici" class="yonetici" data-gorunum="yonetici" hidden>
+    <aside class="y-yan">
+        <span class="marka"><svg aria-hidden="true"><use href="#i-yaprak"/></svg>Beka Otel</span>
+        <p class="etiket">Yönetim paneli</p>
+        <nav class="y-menu" aria-label="Yönetici paneli bölümleri">
+            <button type="button" data-y-bolum="ozet" aria-current="page">Özet</button>
+            <button type="button" data-y-bolum="gunluk">Günlük Durum</button>
+            <button type="button" data-y-bolum="odalar">Odalar</button>
+            <button type="button" data-y-bolum="rezervasyonlar">Rezervasyonlar</button>
+            <button type="button" data-y-bolum="musteriler">Müşteriler</button>
+            <button type="button" data-y-bolum="gelir">Gelir ve İstatistik</button>
+            <button type="button" data-y-bolum="takvim">Oda Takvimi</button>
+            <button type="button" data-y-bolum="ayarlar">Ayarlar</button>
+        </nav>
+        <button type="button" class="dugme dugme--cizgi y-cikis" id="y-cikis">Çıkış Yap</button>
+    </aside>
+
+    <main class="y-ana">
+
+        <section data-y-panel="ozet">
+            <header class="y-baslik">
+                <div><p class="etiket">Genel görünüm</p><h1>Özet</h1></div>
+                <label class="alan"><span>Tarih</span><input type="date" id="ozet-tarih"></label>
+            </header>
+            <div class="ozet-duzen">
+                <div class="sayi-izgara" id="ozet-kartlar"></div>
+                <div class="ozet-halka" id="ozet-halka"></div>
+            </div>
+            <div class="y-iki">
+                <div><h2 class="y-alt-baslik">Seçilen günün girişleri</h2><div id="ozet-girisler"></div></div>
+                <div><h2 class="y-alt-baslik">Seçilen günün çıkışları</h2><div id="ozet-cikislar"></div></div>
+            </div>
+        </section>
+
+        <section data-y-panel="gunluk" hidden>
+            <header class="y-baslik">
+                <div><p class="etiket" id="gunluk-gun"></p><h1>Günlük Durum</h1></div>
+                <label class="alan"><span>Tarih</span><input type="date" id="gunluk-tarih"></label>
+            </header>
+            <p class="y-aciklama" id="gunluk-ozet"></p>
+            <div class="durum-izgara" id="gunluk-izgara"></div>
+            <h2 class="y-alt-baslik">Otelde bulunan müşteriler</h2>
+            <div id="gunluk-musteriler"></div>
+        </section>
+
+        <section data-y-panel="odalar" hidden>
+            <header class="y-baslik">
+                <div><p class="etiket" id="odalar-sayi"></p><h1>Odalar</h1></div>
+                <button type="button" class="dugme dugme--altin" id="oda-yeni">Yeni Oda Ekle</button>
+            </header>
+            <div id="odalar-tablo"></div>
+        </section>
+
+        <section data-y-panel="rezervasyonlar" hidden>
+            <header class="y-baslik">
+                <div><p class="etiket" id="rez-sayi"></p><h1>Rezervasyonlar</h1></div>
+                <form id="form-rez-ara" class="y-arama" role="search">
+                    <label class="alan"><span>Ara (no, ad, telefon, oda)</span><input type="search" name="arama" autocomplete="off"></label>
+                    <label class="alan"><span>Durum</span>
+                        <select name="durum">
+                            <option value="">Tümü</option><option>Aktif</option><option>Tamamlandı</option><option>İptal</option>
+                        </select>
+                    </label>
+                    <button type="button" class="dugme dugme--altin" id="rez-yeni">Yeni Rezervasyon</button>
+                </form>
+            </header>
+            <div id="rez-tablo"></div>
+        </section>
+
+        <section data-y-panel="musteriler" hidden>
+            <header class="y-baslik">
+                <div><p class="etiket" id="musteri-sayi"></p><h1>Müşteriler</h1></div>
+                <form id="form-musteri-ara" class="y-arama" role="search">
+                    <label class="alan"><span>Ara (ad, telefon, rezervasyon no, oda)</span><input type="search" name="arama" autocomplete="off"></label>
+                </form>
+            </header>
+            <div id="musteri-tablo"></div>
+        </section>
+
+        <section data-y-panel="gelir" hidden>
+            <header class="y-baslik">
+                <div><p class="etiket">İptaller gelire dahil değildir</p><h1>Gelir ve İstatistik</h1></div>
+                <div class="y-dugmeler">
+                    <button type="button" class="dugme dugme--cizgi" id="csv-rezervasyon">Rezervasyon Listesi (CSV)</button>
+                    <button type="button" class="dugme dugme--altin" id="csv-indir">Gelir Raporu (CSV)</button>
+                </div>
+            </header>
+            <div class="sayi-izgara" id="gelir-kartlar"></div>
+            <div class="grafik-kutu">
+                <div class="grafik-kutu__ust">
+                    <h2 class="y-alt-baslik">Aylık gelir</h2>
+                    <div class="yil-secici">
+                        <button type="button" class="dugme dugme--cizgi dugme--kucuk" id="yil-onceki" aria-label="Önceki yıl">‹</button>
+                        <span class="rakam" id="gelir-yil"></span>
+                        <button type="button" class="dugme dugme--cizgi dugme--kucuk" id="yil-sonraki" aria-label="Sonraki yıl">›</button>
+                    </div>
+                </div>
+                <div id="grafik-aylik"></div>
+            </div>
+            <div class="y-iki">
+                <div class="grafik-kutu"><h2 class="y-alt-baslik">Oda tipine göre gelir</h2><div id="grafik-tip-gelir"></div></div>
+                <div class="grafik-kutu"><h2 class="y-alt-baslik">Oda tipine göre rezervasyon</h2><div id="grafik-tip-adet"></div></div>
+            </div>
+            <div class="grafik-kutu">
+                <h2 class="y-alt-baslik">Önümüzdeki 14 günün doluluk oranı (%)</h2>
+                <div id="grafik-doluluk"></div>
+            </div>
+        </section>
+
+        <section data-y-panel="takvim" hidden>
+            <header class="y-baslik">
+                <div><p class="etiket">Oda × gün</p><h1>Oda Takvimi</h1></div>
+                <div class="yil-secici">
+                    <button type="button" class="dugme dugme--cizgi dugme--kucuk" id="ay-onceki" aria-label="Önceki ay">‹</button>
+                    <span class="rakam" id="takvim-ay"></span>
+                    <button type="button" class="dugme dugme--cizgi dugme--kucuk" id="ay-sonraki" aria-label="Sonraki ay">›</button>
+                </div>
+            </header>
+            <p class="y-aciklama">Dolu geceler altın renkle gösterilir. Bir kutuya tıklayınca o rezervasyonun ayrıntısı açılır.
+                Çıkış günü oda boş sayılır.</p>
+            <div id="takvim-tablo"></div>
+        </section>
+
+        <section data-y-panel="ayarlar" hidden>
+            <header class="y-baslik">
+                <div><p class="etiket">Fiyat kuralları ve yönetici şifresi</p><h1>Ayarlar</h1></div>
+            </header>
+            <div class="y-iki">
+                <form id="form-fiyat" class="dikey-form grafik-kutu" novalidate>
+                    <h2 class="y-alt-baslik">Fiyatlandırma kuralları</h2>
+                    <label class="alan"><span>Hafta sonu farkı (%) — Cuma ve Cumartesi geceleri</span><input type="text" name="hafta_sonu_zam_orani" inputmode="decimal"></label>
+                    <label class="alan"><span>Uzun konaklama eşiği (gece) — indirim kaç geceden başlar</span><input type="text" name="uzun_konaklama_gece" inputmode="numeric"></label>
+                    <label class="alan"><span>Uzun konaklama indirimi (%)</span><input type="text" name="uzun_konaklama_indirim_orani" inputmode="decimal"></label>
+                    <p class="kural-ozeti" id="kural-ozeti"></p>
+                    <p class="y-aciklama">Oran 0 yazılırsa o kural kapanır. Mevcut rezervasyonların ücreti değişmez.</p>
+                    <div class="ileti" id="fiyat-hata" role="alert" hidden></div>
+                    <div class="dugme-sirasi"><button type="submit" class="dugme dugme--altin">Kuralları Kaydet</button></div>
+                </form>
+                <form id="form-y-sifre" class="dikey-form grafik-kutu" novalidate>
+                    <h2 class="y-alt-baslik">Yönetici şifresi</h2>
+                    <label class="alan"><span>Mevcut şifre</span><input type="password" name="eski_sifre" autocomplete="current-password"></label>
+                    <label class="alan"><span>Yeni şifre (en az 6 karakter)</span><input type="password" name="yeni_sifre" autocomplete="new-password"></label>
+                    <label class="alan"><span>Yeni şifre (tekrar)</span><input type="password" name="tekrar" autocomplete="new-password"></label>
+                    <p class="y-aciklama">Şifre dosyada açık yazıyla saklanmaz; yalnızca özeti tutulur.</p>
+                    <div class="ileti" id="y-sifre-hata" role="alert" hidden></div>
+                    <div class="dugme-sirasi"><button type="submit" class="dugme dugme--altin">Şifreyi Değiştir</button></div>
+                </form>
+            </div>
+            <div class="y-iki">
+                <div class="grafik-kutu" data-demo-karti>
+                    <h2 class="y-alt-baslik">Demo verisi</h2>
+                    <p class="y-aciklama">Bütün odaları ve rezervasyonları siler; 12 örnek oda ile bugüne göre hazırlanmış
+                        15 demo rezervasyonu yeniden oluşturur. Yönetici oturumu kapanır.</p>
+                    <div class="dugme-sirasi"><button type="button" class="dugme dugme--tehlike" data-demo-sifirla>Demo Verisini Sıfırla</button></div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<dialog id="pencere" class="pencere" aria-labelledby="pencere-baslik">
+    <div class="pencere__ic" id="pencere-icerik" tabindex="-1"></div>
+</dialog>
+
+<dialog id="onay-penceresi" class="pencere pencere--onay" aria-labelledby="onay-baslik">
+    <form method="dialog" class="pencere__ic">
+        <h3 id="onay-baslik" data-onay-baslik></h3>
+        <p data-onay-aciklama></p>
+        <div class="pencere__dugmeler">
+            <button class="dugme dugme--cizgi" value="hayir">Vazgeç</button>
+            <button class="dugme dugme--tehlike-dolu" value="evet" data-onay-evet>Onayla</button>
+        </div>
+    </form>
+</dialog>
+
+<div id="bildirimler" class="bildirimler" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:2rem">Bu uygulama Python çekirdeğini tarayıcıda çalıştırdığı için JavaScript gerektirir.</p></noscript>
+
+<script src="web/js/sabitler.js"></script>
+<script src="web/js/cekirdek.js"></script>
+<script src="web/js/araclar.js"></script>
+<script src="web/js/grafikler.js"></script>
+<script src="web/js/musteri.js"></script>
+<script src="web/js/yonetici.js"></script>
+<script src="web/js/hesap.js"></script>
+<script src="web/js/uygulama.js"></script>
+<dialog id="buyuk-fotograf" aria-labelledby="fotograf-adi">
+    <form method="dialog"><button aria-label="Fotoğrafı kapat">×</button></form>
+    <img alt="">
+    <div id="fotograf-adi"></div>
+</dialog>
+</body>
+</html>

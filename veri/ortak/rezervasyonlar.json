@@ -1,0 +1,407 @@
+[
+    {
+        "rezervasyon_no": "BEK-2026-0001",
+        "musteri": {
+            "ad": "Zeynep",
+            "soyad": "Kaya",
+            "telefon": "05321234567"
+        },
+        "oda_no": 101,
+        "giris_tarihi": "05.11.2026",
+        "cikis_tarihi": "08.11.2026",
+        "kisi_sayisi": 1,
+        "toplam_ucret": 5940.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "31.10.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 3,
+            "gecelik_fiyat": 1800.0,
+            "hafta_ici_gece": 1,
+            "hafta_sonu_gece": 2,
+            "hafta_sonu_farki": 540.0,
+            "ara_toplam": 5940.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 5940.0
+        },
+        "iptal_zamani": null
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0002",
+        "musteri": {
+            "ad": "Mehmet",
+            "soyad": "Demir",
+            "telefon": "05423456789"
+        },
+        "oda_no": 202,
+        "giris_tarihi": "10.11.2026",
+        "cikis_tarihi": "15.11.2026",
+        "kisi_sayisi": 2,
+        "toplam_ucret": 15370.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "05.11.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 5,
+            "gecelik_fiyat": 2900.0,
+            "hafta_ici_gece": 3,
+            "hafta_sonu_gece": 2,
+            "hafta_sonu_farki": 870.0,
+            "ara_toplam": 15370.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 15370.0
+        },
+        "iptal_zamani": null
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0003",
+        "musteri": {
+            "ad": "Elif",
+            "soyad": "Şahin",
+            "telefon": "05057654321"
+        },
+        "oda_no": 301,
+        "giris_tarihi": "15.11.2026",
+        "cikis_tarihi": "22.11.2026",
+        "kisi_sayisi": 4,
+        "toplam_ucret": 30222.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "10.11.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 7,
+            "gecelik_fiyat": 4600.0,
+            "hafta_ici_gece": 5,
+            "hafta_sonu_gece": 2,
+            "hafta_sonu_farki": 1380.0,
+            "ara_toplam": 33580.0,
+            "indirim_orani": 0.1,
+            "indirim_tutari": 3358.0,
+            "toplam": 30222.0
+        },
+        "iptal_zamani": null
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0004",
+        "musteri": {
+            "ad": "Burak",
+            "soyad": "Çelik",
+            "telefon": "05334567890"
+        },
+        "oda_no": 401,
+        "giris_tarihi": "24.11.2026",
+        "cikis_tarihi": "26.11.2026",
+        "kisi_sayisi": 2,
+        "toplam_ucret": 15000.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "19.11.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 2,
+            "gecelik_fiyat": 7500.0,
+            "hafta_ici_gece": 2,
+            "hafta_sonu_gece": 0,
+            "hafta_sonu_farki": 0.0,
+            "ara_toplam": 15000.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 15000.0
+        },
+        "iptal_zamani": null
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0005",
+        "musteri": {
+            "ad": "Ayşe",
+            "soyad": "Yıldız",
+            "telefon": "05539876543"
+        },
+        "oda_no": 103,
+        "giris_tarihi": "27.11.2026",
+        "cikis_tarihi": "01.12.2026",
+        "kisi_sayisi": 1,
+        "toplam_ucret": 8170.0,
+        "durum": "İptal",
+        "olusturma_zamani": "22.11.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 4,
+            "gecelik_fiyat": 1900.0,
+            "hafta_ici_gece": 2,
+            "hafta_sonu_gece": 2,
+            "hafta_sonu_farki": 570.0,
+            "ara_toplam": 8170.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 8170.0
+        },
+        "iptal_zamani": "25.11.2026 14:30"
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0006",
+        "musteri": {
+            "ad": "Emre",
+            "soyad": "Aydın",
+            "telefon": "05462345678"
+        },
+        "oda_no": 204,
+        "giris_tarihi": "03.12.2026",
+        "cikis_tarihi": "06.12.2026",
+        "kisi_sayisi": 2,
+        "toplam_ucret": 10890.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "28.11.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 3,
+            "gecelik_fiyat": 3300.0,
+            "hafta_ici_gece": 1,
+            "hafta_sonu_gece": 2,
+            "hafta_sonu_farki": 990.0,
+            "ara_toplam": 10890.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 10890.0
+        },
+        "iptal_zamani": null
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0007",
+        "musteri": {
+            "ad": "Selin",
+            "soyad": "Öztürk",
+            "telefon": "05358765432"
+        },
+        "oda_no": 102,
+        "giris_tarihi": "13.12.2026",
+        "cikis_tarihi": "18.12.2026",
+        "kisi_sayisi": 1,
+        "toplam_ucret": 9000.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "08.12.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 5,
+            "gecelik_fiyat": 1800.0,
+            "hafta_ici_gece": 5,
+            "hafta_sonu_gece": 0,
+            "hafta_sonu_farki": 0.0,
+            "ara_toplam": 9000.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 9000.0
+        },
+        "iptal_zamani": null
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0008",
+        "musteri": {
+            "ad": "Hasan",
+            "soyad": "Arslan",
+            "telefon": "05443217654"
+        },
+        "oda_no": 201,
+        "giris_tarihi": "14.12.2026",
+        "cikis_tarihi": "17.12.2026",
+        "kisi_sayisi": 2,
+        "toplam_ucret": 8700.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "09.12.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 3,
+            "gecelik_fiyat": 2900.0,
+            "hafta_ici_gece": 3,
+            "hafta_sonu_gece": 0,
+            "hafta_sonu_farki": 0.0,
+            "ara_toplam": 8700.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 8700.0
+        },
+        "iptal_zamani": null
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0009",
+        "musteri": {
+            "ad": "Gülşen",
+            "soyad": "Doğan",
+            "telefon": "05066543210"
+        },
+        "oda_no": 302,
+        "giris_tarihi": "12.12.2026",
+        "cikis_tarihi": "18.12.2026",
+        "kisi_sayisi": 3,
+        "toplam_ucret": 29520.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "07.12.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 6,
+            "gecelik_fiyat": 4800.0,
+            "hafta_ici_gece": 5,
+            "hafta_sonu_gece": 1,
+            "hafta_sonu_farki": 720.0,
+            "ara_toplam": 29520.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 29520.0
+        },
+        "iptal_zamani": null
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0010",
+        "musteri": {
+            "ad": "Can",
+            "soyad": "Kılıç",
+            "telefon": "05327891234"
+        },
+        "oda_no": 402,
+        "giris_tarihi": "15.12.2026",
+        "cikis_tarihi": "17.12.2026",
+        "kisi_sayisi": 4,
+        "toplam_ucret": 16400.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "10.12.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 2,
+            "gecelik_fiyat": 8200.0,
+            "hafta_ici_gece": 2,
+            "hafta_sonu_gece": 0,
+            "hafta_sonu_farki": 0.0,
+            "ara_toplam": 16400.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 16400.0
+        },
+        "iptal_zamani": null
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0011",
+        "musteri": {
+            "ad": "Deniz",
+            "soyad": "Özkan",
+            "telefon": "05415678901"
+        },
+        "oda_no": 203,
+        "giris_tarihi": "18.12.2026",
+        "cikis_tarihi": "22.12.2026",
+        "kisi_sayisi": 2,
+        "toplam_ucret": 13330.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "13.12.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 4,
+            "gecelik_fiyat": 3100.0,
+            "hafta_ici_gece": 2,
+            "hafta_sonu_gece": 2,
+            "hafta_sonu_farki": 930.0,
+            "ara_toplam": 13330.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 13330.0
+        },
+        "iptal_zamani": null
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0012",
+        "musteri": {
+            "ad": "Zeynep",
+            "soyad": "Kaya",
+            "telefon": "05321234567"
+        },
+        "oda_no": 101,
+        "giris_tarihi": "20.12.2026",
+        "cikis_tarihi": "22.12.2026",
+        "kisi_sayisi": 1,
+        "toplam_ucret": 3600.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "14.12.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 2,
+            "gecelik_fiyat": 1800.0,
+            "hafta_ici_gece": 2,
+            "hafta_sonu_gece": 0,
+            "hafta_sonu_farki": 0.0,
+            "ara_toplam": 3600.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 3600.0
+        },
+        "iptal_zamani": null
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0013",
+        "musteri": {
+            "ad": "Murat",
+            "soyad": "Polat",
+            "telefon": "05523456781"
+        },
+        "oda_no": 401,
+        "giris_tarihi": "24.12.2026",
+        "cikis_tarihi": "01.01.2027",
+        "kisi_sayisi": 3,
+        "toplam_ucret": 56025.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "14.12.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 8,
+            "gecelik_fiyat": 7500.0,
+            "hafta_ici_gece": 6,
+            "hafta_sonu_gece": 2,
+            "hafta_sonu_farki": 2250.0,
+            "ara_toplam": 62250.0,
+            "indirim_orani": 0.1,
+            "indirim_tutari": 6225.0,
+            "toplam": 56025.0
+        },
+        "iptal_zamani": null
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0014",
+        "musteri": {
+            "ad": "İrem",
+            "soyad": "Güneş",
+            "telefon": "05367890123"
+        },
+        "oda_no": 301,
+        "giris_tarihi": "27.12.2026",
+        "cikis_tarihi": "01.01.2027",
+        "kisi_sayisi": 4,
+        "toplam_ucret": 23000.0,
+        "durum": "İptal",
+        "olusturma_zamani": "14.12.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 5,
+            "gecelik_fiyat": 4600.0,
+            "hafta_ici_gece": 5,
+            "hafta_sonu_gece": 0,
+            "hafta_sonu_farki": 0.0,
+            "ara_toplam": 23000.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 23000.0
+        },
+        "iptal_zamani": "14.12.2026 14:30"
+    },
+    {
+        "rezervasyon_no": "BEK-2026-0015",
+        "musteri": {
+            "ad": "Oğuz",
+            "soyad": "Kurt",
+            "telefon": "05438901234"
+        },
+        "oda_no": 104,
+        "giris_tarihi": "04.01.2027",
+        "cikis_tarihi": "07.01.2027",
+        "kisi_sayisi": 1,
+        "toplam_ucret": 6000.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "14.12.2026 10:00",
+        "fiyat_dokumu": {
+            "gece_sayisi": 3,
+            "gecelik_fiyat": 2000.0,
+            "hafta_ici_gece": 3,
+            "hafta_sonu_gece": 0,
+            "hafta_sonu_farki": 0.0,
+            "ara_toplam": 6000.0,
+            "indirim_orani": 0,
+            "indirim_tutari": 0.0,
+            "toplam": 6000.0
+        },
+        "iptal_zamani": null
+    }
+]

@@ -1,0 +1,14 @@
+{
+    "otel_adi": "Beka Otel",
+    "yonetici": {
+        "kullanici_adi": "admin",
+        "tuz": "df799c87bde77139",
+        "sifre_ozeti": "fa756b77f4300e5554d931e90f66255ccf3593bb80ebb7131556be1a73ae87f2"
+    },
+    "fiyatlandirma": {
+        "hafta_sonu_zam_orani": 0.15,
+        "uzun_konaklama_gece": 7,
+        "uzun_konaklama_indirim_orani": 0.1
+    },
+    "rezervasyon_sayaci": 15
+}

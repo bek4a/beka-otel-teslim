@@ -1,0 +1,17 @@
+﻿Rezervasyon No;Müşteri;Telefon;Oda No;Oda Tipi;Giriş;Çıkış;Gece;Kişi;Tutar (TL);Durum;Gelire Dahil
+BEK-2026-0001;Zeynep Kaya;"=""05321234567""";101;Tek Kişilik;05.11.2026;08.11.2026;3;1;5940;Tamamlandı;Evet
+BEK-2026-0002;Mehmet Demir;"=""05423456789""";202;Çift Kişilik;10.11.2026;15.11.2026;5;2;15370;Tamamlandı;Evet
+BEK-2026-0003;Elif Şahin;"=""05057654321""";301;Aile Odası;15.11.2026;22.11.2026;7;4;30222;Tamamlandı;Evet
+BEK-2026-0004;Burak Çelik;"=""05334567890""";401;Suit;24.11.2026;26.11.2026;2;2;15000;Tamamlandı;Evet
+BEK-2026-0005;Ayşe Yıldız;"=""05539876543""";103;Tek Kişilik;27.11.2026;01.12.2026;4;1;8170;İptal;Hayır
+BEK-2026-0006;Emre Aydın;"=""05462345678""";204;Çift Kişilik;03.12.2026;06.12.2026;3;2;10890;Tamamlandı;Evet
+BEK-2026-0007;Selin Öztürk;"=""05358765432""";102;Tek Kişilik;13.12.2026;18.12.2026;5;1;9000;Aktif;Evet
+BEK-2026-0008;Hasan Arslan;"=""05443217654""";201;Çift Kişilik;14.12.2026;17.12.2026;3;2;8700;Aktif;Evet
+BEK-2026-0009;Gülşen Doğan;"=""05066543210""";302;Aile Odası;12.12.2026;18.12.2026;6;3;29520;Aktif;Evet
+BEK-2026-0010;Can Kılıç;"=""05327891234""";402;Suit;15.12.2026;17.12.2026;2;4;16400;Aktif;Evet
+BEK-2026-0011;Deniz Özkan;"=""05415678901""";203;Çift Kişilik;18.12.2026;22.12.2026;4;2;13330;Aktif;Evet
+BEK-2026-0012;Zeynep Kaya;"=""05321234567""";101;Tek Kişilik;20.12.2026;22.12.2026;2;1;3600;Aktif;Evet
+BEK-2026-0013;Murat Polat;"=""05523456781""";401;Suit;24.12.2026;01.01.2027;8;3;56025;Aktif;Evet
+BEK-2026-0014;İrem Güneş;"=""05367890123""";301;Aile Odası;27.12.2026;01.01.2027;5;4;23000;İptal;Hayır
+BEK-2026-0015;Oğuz Kurt;"=""05438901234""";104;Tek Kişilik;04.01.2027;07.01.2027;3;1;6000;Aktif;Evet
+TOPLAM GELİR;;;;;;;;;219997;;

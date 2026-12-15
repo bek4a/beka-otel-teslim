@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proje Hakkında — Beka Otel</title>
+    <meta name="description" content="Beka Otel mini otel rezervasyon sistemi: amaç, kapsam, mimari, sınıf yapısı, tarih çakışması algoritması ve masaüstü uygulamasını çalıştırma adımları.">
+    <meta name="theme-color" content="#330072">
+    <link rel="icon" href="web/img/simge.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400..700&family=Onest:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="web/css/temel.css">
+    <link rel="stylesheet" href="web/css/proje.css">
+</head>
+<body class="tema-acik">
+
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-yaprak" viewBox="0 0 32 32">
+        <path d="M16 27C7.5 21.5 3 16 3 10.6 3 6.6 6 4 9.4 4c2.8 0 5.1 1.7 6.6 4.2C17.5 5.700 19.8 4 22.600 4 26 4 29 6.600 29 10.600 29 16 24.500 21.500 16 27Z" fill="currentColor"/>
+        <path d="M16 9.500V31" stroke="#F3B33E" stroke-width="1.800" fill="none" stroke-linecap="round"/>
+        <path d="M16 15l-4.500-3.500M16 15l4.500-3.500M16 20l-5-3.800M16 20l5-3.800" stroke="#F3B33E" stroke-width="1.300" fill="none" stroke-linecap="round"/>
+    </symbol>
+</svg>
+
+<header class="p-ust">
+    <a class="marka" href="index.html"><svg aria-hidden="true"><use href="#i-yaprak"/></svg>Beka Otel</a>
+    <nav aria-label="Site">
+        <a href="#" data-repo-baglantisi hidden>GitHub</a>
+        <a class="dugme dugme--kucuk p-ust__dugme" href="index.html">Uygulamayı Aç</a>
+    </nav>
+</header>
+
+<section class="p-giris">
+    <div class="p-giris__sol">
+        <p class="etiket">Bilgisayar Programlama II · Dönem Projesi</p>
+        <h1>Beka Otel<br><span>nasıl çalışır?</span></h1>
+        <p class="p-giris__metin">Beka Otel, Python ile yazılmış bir mini otel rezervasyon sistemidir.
+            Aynı Python kodu hem Tkinter masaüstü uygulamasını hem de bu web sitesini çalıştırır.</p>
+        <a class="deney" href="#cakisma">Tarih çakışmasını deneyin ↓</a>
+    </div>
+    <dl class="p-giris__sag">
+        <div><dt>Dil</dt><dd>Python 3 — yalnızca standart kütüphane</dd></div>
+        <div><dt>Masaüstü arayüzü</dt><dd>Tkinter (Frame, Treeview, Canvas, Toplevel)</dd></div>
+        <div><dt>Web arayüzü</dt><dd>HTML · CSS · JavaScript + Pyodide</dd></div>
+        <div><dt>Veri</dt><dd>JSON dosyaları, CSV dışa aktarma</dd></div>
+        <div><dt>Kullanıcılar</dt><dd>Müşteri ve Yönetici (iki ayrı panel)</dd></div>
+        <div><dt>Testler</dt><dd>228 Python testi ve 6 arayüz testi</dd></div>
+    </dl>
+</section>
+
+<div class="p-duzen">
+
+    <nav class="p-icindekiler" aria-label="İçindekiler">
+        <p class="etiket">İçindekiler</p>
+        <ol>
+            <li><a href="#amac">Amaç</a></li>
+            <li><a href="#kapsam">Kapsam</a></li>
+            <li><a href="#teknoloji">Teknolojiler</a></li>
+            <li><a href="#mimari">Mimari</a></li>
+            <li><a href="#siniflar">Sınıf yapısı</a></li>
+            <li><a href="#veri">Veri dosyaları</a></li>
+            <li><a href="#cakisma">Tarih çakışması</a></li>
+            <li><a href="#fiyat">Fiyat hesabı</a></li>
+            <li><a href="#ekstra">Ekstra özellikler</a></li>
+            <li><a href="#calistir">Masaüstü uygulaması</a></li>
+            <li data-icin="ekranlar" hidden><a href="#ekranlar">Ekran görüntüleri</a></li>
+            <li data-icin="ekip" hidden><a href="#ekip">Ekip</a></li>
+        </ol>
+    </nav>
+
+    <main id="icerik" class="p-icerik">
+
+        <section class="bolum" id="amac">
+            <header class="bolum__ust"><span class="bolum__no" aria-hidden="true"></span><h2>Amaç</h2></header>
+            <div class="bolum__govde yazi">
+                <p class="buyuk">Küçük bir otelin oda ve rezervasyon işlerini, kâğıt defter yerine güvenilir bir programla yürütmek.</p>
+                <p>Bir otelde aynı oda aynı geceler için iki kişiye verilemez; müşteri kaç gece kalacağını ve ne ödeyeceğini
+                    hemen görmek ister; yönetici ise hangi odanın dolu olduğunu, ne kadar gelir elde edildiğini bilmek ister.
+                    Bu proje bu üç ihtiyacı karşılar ve derste öğrendiğimiz konuları (koşullar, döngüler, fonksiyonlar, listeler,
+                    sözlükler, sınıflar, dosya işlemleri, hata yönetimi, Tkinter) tek bir gerçek problem üzerinde bir araya getirir.</p>
+                <p>Sistemde iki kullanıcı türü vardır. <strong>Müşteri</strong> oda arar, rezervasyon yapar, sorgular ve iptal eder.
+                    <strong>Yönetici</strong> kullanıcı adı ve şifreyle girer; odaları, rezervasyonları, müşterileri, doluluğu ve geliri yönetir.</p>
+            </div>
+        </section>
+
+        <section class="bolum" id="kapsam">
+            <header class="bolum__ust"><span class="bolum__no" aria-hidden="true"></span><h2>Kapsam</h2></header>
+            <div class="bolum__govde">
+                <div class="iki-panel">
+                    <div class="iki-panel__acik">
+                        <p class="etiket">Açık tema</p>
+                        <h3>Müşteri Paneli</h3>
+                        <ul class="isaretli">
+                            <li>Odaları numara, tip, kapasite ve gecelik fiyatla görüntüleme</li>
+                            <li>Giriş tarihi, çıkış tarihi ve kişi sayısına göre uygun oda arama</li>
+                            <li>Kapasitesi yetmeyen veya o tarihlerde dolu olan odaların elenmesi</li>
+                            <li>Rezervasyon öncesi onay özeti: oda, tarihler, gece sayısı, gecelik fiyat, toplam</li>
+                            <li>Benzersiz rezervasyon numarası (<code>BEK-2026-0007</code>)</li>
+                            <li>Rezervasyon numarasıyla sorgulama ve iptal</li>
+                        </ul>
+                    </div>
+                    <div class="iki-panel__koyu">
+                        <p class="etiket">Koyu tema · şifreli giriş</p>
+                        <h3>Yönetici Paneli</h3>
+                        <ul class="isaretli">
+                            <li>Özet ekranı: oda, rezervasyon, müşteri sayıları ve toplam gelir</li>
+                            <li>Seçilen tarihte dolu / boş odalar ve doluluk oranı</li>
+                            <li>Oda ekleme, güncelleme, silme (aktif rezervasyon kontrolüyle)</li>
+                            <li>Rezervasyon tablosu, arama, ayrıntı, güncelleme, iptal</li>
+                            <li>Müşteri listesi ve müşteri geçmişi</li>
+                            <li>Aylık gelir, oda tipine göre gelir, oda takvimi, CSV raporu</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bolum" id="teknoloji">
+            <header class="bolum__ust"><span class="bolum__no" aria-hidden="true"></span><h2>Kullanılan teknolojiler</h2></header>
+            <div class="bolum__govde">
+                <dl class="teknoloji">
+                    <div><dt>Python 3</dt><dd>Projenin tamamının dili. Sınıflar, iş kuralları, tarih ve fiyat hesapları. Ek paket kurulmaz; yalnızca standart kütüphane kullanılır (<code>datetime</code>, <code>json</code>, <code>csv</code>, <code>os</code>, <code>hashlib</code>).</dd></div>
+                    <div><dt>Tkinter</dt><dd>Masaüstü arayüzü. Sayfalar <code>Frame</code> alt sınıflarıdır ve tek pencerede değiştirilir; tablolar <code>ttk.Treeview</code>, grafikler <code>Canvas</code> ile çizilir.</dd></div>
+                    <div><dt>JSON</dt><dd>Kalıcı veri. Odalar, rezervasyonlar ve ayarlar üç ayrı dosyada saklanır; program açılınca okunur, her değişiklikte yeniden yazılır.</dd></div>
+                    <div><dt>CSV</dt><dd>Gelir raporunun dışa aktarımı. Dosya Excel'de doğrudan açılır (ayraç <code>;</code>).</dd></div>
+                    <div><dt>Pyodide</dt><dd>Python yorumlayıcısının tarayıcıda çalışan sürümü (WebAssembly). Bu site, <code>otel/</code> klasöründeki dosyaları hiç değiştirmeden tarayıcıda çalıştırır.</dd></div>
+                    <div><dt>HTML · CSS · JS</dt><dd>Web arayüzü. Çatı (framework) veya hazır kütüphane yoktur; grafikler SVG ile elle çizilir.</dd></div>
+                    <div><dt>unittest</dt><dd>Çekirdeğin otomatik testleri: çakışma sınır durumları, fiyat hesabı, doluluk oranı, dosya kalıcılığı.</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="bolum" id="mimari">
+            <header class="bolum__ust"><span class="bolum__no" aria-hidden="true"></span><h2>Mimari</h2></header>
+            <div class="bolum__govde">
+                <div class="yazi">
+                    <p>Proje üç parçadan oluşur. Ortadaki <strong>çekirdek</strong> (<code>otel/</code>) arayüzden bağımsızdır: ekranda ne
+                        gösterileceğini bilmez, yalnızca kuralları uygular. İki arayüz de çekirdeğe ham kullanıcı girdisini verir;
+                        doğrulamayı, çakışma kontrolünü ve fiyat hesabını çekirdek yapar. Böylece aynı hata mesajı ve aynı sonuç
+                        hem masaüstünde hem web'de görünür.</p>
+                </div>
+
+                <div class="sema-sarici" tabindex="0" role="group" aria-label="Mimari şema (yana kaydırılabilir)">
+                <svg class="sema" viewBox="0 0 960 500" role="img" aria-labelledby="sema-baslik sema-aciklama">
+                    <title id="sema-baslik">Mimari şema</title>
+                    <desc id="sema-aciklama">Ortada otel çekirdek paketi durur. Solda Tkinter masaüstü arayüzü çekirdeği doğrudan içe aktarır ve verileri diskteki JSON dosyalarına yazar. Sağda web arayüzü, kopru.py ve Pyodide üzerinden aynı çekirdeği çağırır; veriler tarayıcının localStorage alanına kopyalanır.</desc>
+
+                    <rect x="12" y="46" width="270" height="236" fill="#FFFFFF" stroke="#1B0B33" stroke-width="2"/>
+                    <rect x="12" y="46" width="270" height="40" fill="#EC5F0A" stroke="#1B0B33" stroke-width="2"/>
+                    <text x="26" y="72" class="sema-baslik">Masaüstü · Tkinter</text>
+                    <text x="26" y="112" class="sema-kod">main.py</text>
+                    <text x="26" y="136" class="sema-kod">arayuz/uygulama.py</text>
+                    <text x="26" y="160" class="sema-kod">arayuz/ana_sayfa.py</text>
+                    <text x="26" y="184" class="sema-kod">arayuz/musteri_paneli.py</text>
+                    <text x="26" y="208" class="sema-kod">arayuz/yonetici_girisi.py</text>
+                    <text x="26" y="232" class="sema-kod">arayuz/yonetici_paneli.py</text>
+                    <text x="26" y="256" class="sema-kod">arayuz/bilesenler.py · tema.py</text>
+
+                    <rect x="352" y="14" width="256" height="352" fill="#330072" stroke="#1B0B33" stroke-width="2"/>
+                    <text x="368" y="46" class="sema-baslik sema-acik">otel/ · ÇEKİRDEK</text>
+                    <line x1="368" y1="58" x2="592" y2="58" stroke="#F3B33E" stroke-width="2"/>
+                    <text x="368" y="86" class="sema-kod sema-altin">otel_servisi.py</text><text x="592" y="86" class="sema-kucuk sema-acik" text-anchor="end">Otel</text>
+                    <text x="368" y="116" class="sema-kod sema-altin">modeller.py</text><text x="592" y="116" class="sema-kucuk sema-acik" text-anchor="end">Oda · Musteri · Rezervasyon</text>
+                    <text x="368" y="146" class="sema-kod sema-altin">tarih_araclari.py</text><text x="592" y="146" class="sema-kucuk sema-acik" text-anchor="end">çakışma</text>
+                    <text x="368" y="176" class="sema-kod sema-altin">fiyatlandirma.py</text><text x="592" y="176" class="sema-kucuk sema-acik" text-anchor="end">FiyatHesaplayici</text>
+                    <text x="368" y="206" class="sema-kod sema-altin">dogrulama.py</text><text x="592" y="206" class="sema-kucuk sema-acik" text-anchor="end">giriş kontrolleri</text>
+                    <text x="368" y="236" class="sema-kod sema-altin">istatistik.py</text><text x="592" y="236" class="sema-kucuk sema-acik" text-anchor="end">Raporlar</text>
+                    <text x="368" y="266" class="sema-kod sema-altin">hatalar.py</text><text x="592" y="266" class="sema-kucuk sema-acik" text-anchor="end">OtelHatasi ve türevleri</text>
+                    <text x="368" y="296" class="sema-kod sema-altin">ornek_veri.py</text><text x="592" y="296" class="sema-kucuk sema-acik" text-anchor="end">ilk açılış verisi</text>
+                    <rect x="368" y="314" width="224" height="36" fill="#8C0DCE"/>
+                    <text x="380" y="337" class="sema-kod sema-acik">depo.py</text><text x="580" y="337" class="sema-kucuk sema-acik" text-anchor="end">VeriDeposu</text>
+
+                    <rect x="678" y="46" width="270" height="236" fill="#FFFFFF" stroke="#1B0B33" stroke-width="2"/>
+                    <rect x="678" y="46" width="270" height="40" fill="#F3B33E" stroke="#1B0B33" stroke-width="2"/>
+                    <text x="692" y="72" class="sema-baslik">Web · tarayıcı</text>
+                    <text x="692" y="112" class="sema-kod">index.html · proje.html</text>
+                    <text x="692" y="136" class="sema-kod">web/js/musteri.js</text>
+                    <text x="692" y="160" class="sema-kod">web/js/yonetici.js</text>
+                    <text x="692" y="184" class="sema-kod">web/js/cekirdek.js</text>
+                    <rect x="692" y="200" width="242" height="30" fill="#F1E8FA" stroke="#1B0B33" stroke-width="1.5"/>
+                    <text x="702" y="220" class="sema-kod">web/py/kopru.py  ⇄ JSON</text>
+                    <rect x="692" y="238" width="242" height="30" fill="#330072"/>
+                    <text x="702" y="258" class="sema-kod sema-acik">Pyodide (tarayıcıda Python)</text>
+
+                    <path d="M282 150H344" stroke="#1B0B33" stroke-width="2.500" fill="none"/>
+                    <path d="M336 143l10 7-10 7" stroke="#1B0B33" stroke-width="2.500" fill="none"/>
+                    <text x="313" y="138" class="sema-kucuk" text-anchor="middle">import</text>
+                    <path d="M678 150H616" stroke="#1B0B33" stroke-width="2.500" fill="none"/>
+                    <path d="M624 143l-10 7 10 7" stroke="#1B0B33" stroke-width="2.500" fill="none"/>
+                    <text x="647" y="138" class="sema-kucuk" text-anchor="middle">cagir()</text>
+
+                    <rect x="12" y="408" width="270" height="78" fill="#FBF7F2" stroke="#1B0B33" stroke-width="2" stroke-dasharray="6 5"/>
+                    <text x="26" y="436" class="sema-baslik">veri/ klasörü (disk)</text>
+                    <text x="26" y="462" class="sema-kod">odalar · rezervasyonlar · ayarlar .json</text>
+                    <rect x="678" y="408" width="270" height="78" fill="#FBF7F2" stroke="#1B0B33" stroke-width="2" stroke-dasharray="6 5"/>
+                    <text x="692" y="436" class="sema-baslik">localStorage (tarayıcı)</text>
+                    <text x="692" y="462" class="sema-kod">aynı üç JSON dosyasının kopyası</text>
+
+                    <path d="M400 366V446H292" stroke="#8C0DCE" stroke-width="2.500" fill="none"/>
+                    <path d="M300 439l-10 7 10 7" stroke="#8C0DCE" stroke-width="2.500" fill="none"/>
+                    <text x="346" y="436" class="sema-kucuk" text-anchor="middle">json.dump</text>
+                    <path d="M560 366V446H668" stroke="#8C0DCE" stroke-width="2.500" fill="none"/>
+                    <path d="M660 439l10 7-10 7" stroke="#8C0DCE" stroke-width="2.500" fill="none"/>
+                    <text x="614" y="436" class="sema-kucuk" text-anchor="middle">/veri → kopya</text>
+                    <text x="480" y="398" class="sema-kucuk" text-anchor="middle">her değişiklikte kaydet</text>
+                </svg>
+                </div>
+
+                <ol class="adim-listesi">
+                    <li><strong>Arayüz</strong> formdaki metni olduğu gibi çekirdeğe verir: <code>otel.rezervasyon_olustur(ad, soyad, telefon, oda_no, giris, cikis, kisi)</code>.</li>
+                    <li><strong>Çekirdek</strong> girdiyi doğrular, kapasiteyi ve tarih çakışmasını kontrol eder, ücreti hesaplar, numarayı üretir.</li>
+                    <li>Sorun varsa <code>OtelHatasi</code> türünden bir hata fırlatır; arayüz bunu <code>try / except</code> ile yakalayıp Türkçe mesajı gösterir. Program kapanmaz.</li>
+                    <li>Sorun yoksa <strong>VeriDeposu</strong> güncel listeyi JSON dosyasına yazar. Web'de bu dosya ayrıca tarayıcı hafızasına kopyalanır.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="bolum" id="siniflar">
+            <header class="bolum__ust"><span class="bolum__no" aria-hidden="true"></span><h2>Sınıf yapısı</h2></header>
+            <div class="bolum__govde">
+                <div class="yazi">
+                    <p><code>Otel</code> sınıfı sistemin tek giriş kapısıdır. Odaları <strong>sözlükte</strong> tutar
+                        (<code>{oda_no: Oda}</code>) çünkü oda numarasıyla arama çok sık yapılır ve sözlükte anahtarla bulmak
+                        doğrudandır. Rezervasyonları <strong>listede</strong> tutar (<code>[Rezervasyon]</code>) çünkü sıraları
+                        önemlidir ve çoğu işlemde hepsi tek tek dolaşılır.</p>
+                </div>
+                <div class="sinif-izgara">
+                    <article class="sinif sinif--ana">
+                        <h3>Otel</h3><p class="sinif__dosya">otel_servisi.py</p>
+                        <ul class="sinif__ozellik"><li>odalar <em>sözlük</em></li><li>rezervasyonlar <em>liste</em></li><li>ayarlar <em>sözlük</em></li><li>depo <em>VeriDeposu</em></li></ul>
+                        <ul class="sinif__metot"><li>uygun_odalari_bul()</li><li>oda_uygun_mu()</li><li>rezervasyon_onizle()</li><li>rezervasyon_olustur()</li><li>rezervasyon_bul()</li><li>rezervasyon_iptal()</li><li>rezervasyon_guncelle()</li><li>oda_ekle() · oda_guncelle() · oda_sil()</li><li>yonetici_girisi()</li></ul>
+                    </article>
+                    <article class="sinif">
+                        <h3>Oda</h3><p class="sinif__dosya">modeller.py</p>
+                        <ul class="sinif__ozellik"><li>oda_no</li><li>oda_tipi</li><li>kapasite</li><li>gecelik_fiyat</li><li>aciklama</li></ul>
+                        <ul class="sinif__metot"><li>sozluge_cevir()</li><li>sozlukten_olustur()</li></ul>
+                    </article>
+                    <article class="sinif">
+                        <h3>Rezervasyon</h3><p class="sinif__dosya">modeller.py</p>
+                        <ul class="sinif__ozellik"><li>rezervasyon_no</li><li>musteri <em>Musteri</em></li><li>oda_no</li><li>giris_tarihi · cikis_tarihi</li><li>kisi_sayisi</li><li>toplam_ucret</li><li>durum</li></ul>
+                        <ul class="sinif__metot"><li>gece_sayisi()</li><li>aktif_mi()</li><li>tarihi_kapsiyor_mu()</li><li>gorunen_durum()</li></ul>
+                    </article>
+                    <article class="sinif">
+                        <h3>Musteri</h3><p class="sinif__dosya">modeller.py</p>
+                        <ul class="sinif__ozellik"><li>ad</li><li>soyad</li><li>telefon</li></ul>
+                        <ul class="sinif__metot"><li>tam_ad()</li><li>sozluge_cevir()</li></ul>
+                    </article>
+                    <article class="sinif">
+                        <h3>FiyatHesaplayici</h3><p class="sinif__dosya">fiyatlandirma.py</p>
+                        <ul class="sinif__ozellik"><li>ayarlar</li></ul>
+                        <ul class="sinif__metot"><li>hesapla(oda, giris, cikis)</li></ul>
+                    </article>
+                    <article class="sinif">
+                        <h3>VeriDeposu</h3><p class="sinif__dosya">depo.py</p>
+                        <ul class="sinif__ozellik"><li>klasor</li></ul>
+                        <ul class="sinif__metot"><li>odalari_oku() · odalari_yaz()</li><li>rezervasyonlari_oku() · _yaz()</li><li>ayarlari_oku() · ayarlari_yaz()</li><li>csv_disa_aktar()</li><li>gunluge_yaz()</li></ul>
+                    </article>
+                    <article class="sinif">
+                        <h3>Raporlar</h3><p class="sinif__dosya">istatistik.py</p>
+                        <ul class="sinif__ozellik"><li>otel <em>Otel</em></li></ul>
+                        <ul class="sinif__metot"><li>ozet()</li><li>gunluk_durum()</li><li>aylik_gelir()</li><li>oda_tipine_gore_gelir()</li><li>oda_takvimi()</li><li>gelir_raporu_satirlari()</li></ul>
+                    </article>
+                </div>
+
+                <h3 class="ara-baslik">Kalıtım: hata sınıfları</h3>
+                <div class="yazi"><p>Bütün hatalar <code>OtelHatasi</code> sınıfından türer. Arayüz tek bir <code>except OtelHatasi</code>
+                    satırıyla hepsini yakalayabilir; gerekirse türüne göre ayrı davranabilir.</p></div>
+                <div class="kalitim" role="img" aria-label="Exception sınıfından OtelHatasi, ondan da yedi alt hata sınıfı türer">
+                    <span class="kalitim__kok">Exception</span>
+                    <span class="kalitim__ok" aria-hidden="true"></span>
+                    <span class="kalitim__ana">OtelHatasi</span>
+                    <span class="kalitim__ok" aria-hidden="true"></span>
+                    <ul class="kalitim__alt">
+                        <li>DogrulamaHatasi</li><li>OdaBulunamadiHatasi</li><li>RezervasyonBulunamadiHatasi</li>
+                        <li>TarihCakismasiHatasi</li><li>KapasiteHatasi</li><li>YetkiHatasi</li><li>VeriHatasi</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="bolum" id="veri">
+            <header class="bolum__ust"><span class="bolum__no" aria-hidden="true"></span><h2>Veri dosyalarının yapısı</h2></header>
+            <div class="bolum__govde">
+                <div class="yazi">
+                    <p>Veriler <code>veri/</code> klasöründe üç JSON dosyasında durur. Program açılırken okunur; rezervasyon
+                        oluşturma, iptal, oda ekleme, güncelleme gibi her işlemden sonra ilgili dosya yeniden yazılır.
+                        Yazma güvenlidir: önce geçici dosyaya yazılır, sonra asıl dosyanın yerine konur; eski sürüm yedek olarak
+                        saklanır. Dosya bozulursa program çökmez, yedeği dener.</p>
+                </div>
+                <div class="kod-izgara">
+                    <figure class="kod">
+                        <figcaption>veri/odalar.json</figcaption>
+<pre><code>[
+    {
+        "oda_no": 204,
+        "oda_tipi": "Çift Kişilik",
+        "kapasite": 2,
+        "gecelik_fiyat": 3300.0,
+        "aciklama": "Çift kişilik yatak, deniz manzaralı"
+    }
+]</code></pre>
+                    </figure>
+                    <figure class="kod">
+                        <figcaption>veri/ayarlar.json</figcaption>
+<pre><code>{
+    "otel_adi": "Beka Otel",
+    "yonetici": {
+        "kullanici_adi": "admin",
+        "tuz": "…",
+        "sifre_ozeti": "…"
+    },
+    "fiyatlandirma": {
+        "hafta_sonu_zam_orani": 0.15,
+        "uzun_konaklama_gece": 7,
+        "uzun_konaklama_indirim_orani": 0.1
+    },
+    "rezervasyon_sayaci": 16
+}</code></pre>
+                    </figure>
+                    <figure class="kod kod--genis">
+                        <figcaption>veri/rezervasyonlar.json</figcaption>
+<pre><code>[
+    {
+        "rezervasyon_no": "BEK-2026-0007",
+        "musteri": { "ad": "Selin", "soyad": "Öztürk", "telefon": "05358765432" },
+        "oda_no": 204,
+        "giris_tarihi": "16.12.2026",
+        "cikis_tarihi": "24.12.2026",
+        "kisi_sayisi": 2,
+        "toplam_ucret": 24651.0,
+        "durum": "Aktif",
+        "olusturma_zamani": "12.12.2026 09:30",
+        "fiyat_dokumu": { "gece_sayisi": 8, "hafta_sonu_gece": 2, "indirim_orani": 0.1, "toplam": 24651.0 },
+        "iptal_zamani": null
+    }
+]</code></pre>
+                    </figure>
+                </div>
+                <ul class="isaretli isaretli--koyu">
+                    <li>Tarihler dosyada <code>GG.AA.YYYY</code> metni, programın içinde <code>datetime.date</code> nesnesidir.</li>
+                    <li>Yönetici şifresi düz metin olarak saklanmaz; <code>hashlib.sha256</code> ile tuzlanmış özeti saklanır.</li>
+                    <li>Rezervasyon numarası <code>rezervasyon_sayaci</code> değerinden üretilir; iptal edilen numara yeniden kullanılmaz.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="bolum bolum--koyu" id="cakisma">
+            <header class="bolum__ust"><span class="bolum__no" aria-hidden="true"></span><h2>Tarih çakışması algoritması</h2></header>
+            <div class="bolum__govde">
+                <div class="yazi">
+                    <p class="buyuk">İki konaklama, ancak biri bitmeden diğeri başlıyorsa çakışır.</p>
+                    <p>Çıkış günü oda yeniden müsaittir: sabah çıkan müşterinin odasına aynı gün yenisi girebilir. Bu yüzden
+                        karşılaştırmada <code>&lt;=</code> değil <code>&lt;</code> kullanılır. Aşağıdaki çubukları sürükleyin veya
+                        ok tuşlarıyla oynatın; koşulun nasıl değiştiğini izleyin.</p>
+                </div>
+
+                <div class="cakisma" id="cakisma-alani">
+                    <div class="cakisma__ornekler" role="group" aria-label="Hazır örnekler">
+                        <span class="etiket">Hazır örnekler</span>
+                        <button type="button" data-ornek="10,15,12,17">Ödevdeki örnek</button>
+                        <button type="button" data-ornek="10,15,15,18">Çıkış günü giriş</button>
+                        <button type="button" data-ornek="10,15,11,13">İçinde kalıyor</button>
+                        <button type="button" data-ornek="12,15,9,20">Tamamen kapsıyor</button>
+                        <button type="button" data-ornek="10,13,16,19">Ayrı tarihler</button>
+                    </div>
+
+                    <div class="cizelge" id="cizelge">
+                        <div class="cizelge__ay etiket">Kasım 2026 · her kutu bir gece</div>
+                        <div class="cizelge__gunler" id="cizelge-gunler" aria-hidden="true"></div>
+                        <div class="cizelge__satir">
+                            <span class="cizelge__ad">Mevcut rezervasyon</span>
+                            <div class="cizelge__ray" data-ray="1"></div>
+                        </div>
+                        <div class="cizelge__satir">
+                            <span class="cizelge__ad">Yeni istek</span>
+                            <div class="cizelge__ray" data-ray="2"></div>
+                        </div>
+                        <div class="cizelge__satir cizelge__satir--ortak">
+                            <span class="cizelge__ad">Ortak geceler</span>
+                            <div class="cizelge__ray" id="cizelge-ortak" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                    <p class="cakisma__ipucu">Çubuğun ortasından tutup taşıyın, uçlarından tutup uzatın. Klavye: çubuğa veya ucuna
+                        <kbd>Tab</kbd> ile gelin, <kbd>←</kbd> <kbd>→</kbd> ile oynatın.</p>
+
+                    <div class="cakisma__alt">
+                        <div class="kosul" aria-live="polite">
+                            <div class="kosul__satir"><code>giris1 &lt; cikis2</code><span id="kosul-1-deger"></span><strong id="kosul-1-sonuc"></strong></div>
+                            <div class="kosul__satir"><code>giris2 &lt; cikis1</code><span id="kosul-2-deger"></span><strong id="kosul-2-sonuc"></strong></div>
+                            <div class="kosul__satir kosul__satir--son"><code id="kosul-and"></code><span></span><strong id="kosul-3-sonuc"></strong></div>
+                        </div>
+                        <div class="sonuc" id="cakisma-sonuc" aria-live="polite">
+                            <p class="etiket" id="sonuc-kaynak">Hesaplayan: JavaScript (Python yükleniyor)</p>
+                            <p class="sonuc__baslik" id="sonuc-baslik"></p>
+                            <p id="sonuc-aciklama"></p>
+                        </div>
+                    </div>
+
+                    <figure class="kod kod--koyu">
+                        <figcaption>otel/tarih_araclari.py</figcaption>
+<pre><code>def tarihler_cakisiyor_mu(giris1, cikis1, giris2, cikis2):
+    return giris1 &lt; cikis2 and giris2 &lt; cikis1</code></pre>
+                    </figure>
+                </div>
+
+                <div class="yazi">
+                    <p><strong>Oda uygunluğu</strong> bu fonksiyonun üstüne kurulur: bir odanın verilen tarihlerde uygun olması için
+                        o odanın <em>aktif</em> rezervasyonlarından hiçbiriyle çakışmaması gerekir. İptal edilmiş kayıtlar atlanır;
+                        bu sayede iptal edilen rezervasyonun odası o tarihler için kendiliğinden yeniden müsait olur.
+                        Uygun oda aramasında önce kapasite (<code>oda.kapasite &gt;= kisi_sayisi</code>), sonra bu çakışma kontrolü yapılır.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bolum" id="fiyat">
+            <header class="bolum__ust"><span class="bolum__no" aria-hidden="true"></span><h2>Fiyat hesabı örneği</h2></header>
+            <div class="bolum__govde">
+                <div class="yazi">
+                    <p>Gece sayısı kullanıcıya sorulmaz; çıkış tarihinden giriş tarihi çıkarılarak bulunur. Temel formül
+                        <code>gece × gecelik fiyat</code>'tır. Üstüne iki isteğe bağlı kural eklenir: Cuma ve Cumartesi geceleri
+                        için hafta sonu farkı ve belirli gece sayısından sonra uzun konaklama indirimi. Oranları yönetici
+                        değiştirebilir; ikisi de 0 yapılırsa hesap temel formüle döner.</p>
+                </div>
+                <div class="fiyat-ornek">
+                    <div class="fiyat-ornek__sol">
+                        <p class="etiket">Örnek</p>
+                        <p class="fiyat-ornek__oda"><span class="plaka">204</span> Çift Kişilik · gecelik 3.300 TL</p>
+                        <p>Giriş <strong>16.12.2026 Çarşamba</strong>, çıkış <strong>24.12.2026 Perşembe</strong></p>
+                        <ol class="geceler" aria-label="Konaklanan geceler">
+                            <li>Çar<b>16</b></li><li>Per<b>17</b></li><li class="hs">Cum<b>18</b></li><li class="hs">Cmt<b>19</b></li>
+                            <li>Paz<b>20</b></li><li>Pzt<b>21</b></li><li>Sal<b>22</b></li><li>Çar<b>23</b></li>
+                        </ol>
+                        <p class="kucuk">24 − 16 = <strong>8 gece</strong>. Turuncu kutular hafta sonu geceleridir (2 gece).</p>
+                    </div>
+                    <dl class="fiyat-ornek__fis">
+                        <div><dt>8 gece × 3.300 TL</dt><dd>26.400 TL</dd></div>
+                        <div><dt>Hafta sonu farkı: 2 gece × 3.300 × %15</dt><dd>+ 990 TL</dd></div>
+                        <div><dt>Ara toplam</dt><dd>27.390 TL</dd></div>
+                        <div><dt>Uzun konaklama indirimi: 8 ≥ 7 gece → %10</dt><dd>− 2.739 TL</dd></div>
+                        <div class="toplam"><dt>Toplam</dt><dd>24.651 TL</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="bolum" id="ekstra">
+            <header class="bolum__ust"><span class="bolum__no" aria-hidden="true"></span><h2>Temel gereksinimlerin üstüne</h2></header>
+            <div class="bolum__govde">
+                <ul class="ekstra">
+                    <li><strong>Rezervasyon güncelleme</strong>Oda veya tarih değişince kayıt kendisi hariç tutularak yeniden çakışma kontrolü yapılır.</li>
+                    <li><strong>Fiyat ve tip filtresi</strong>Odalar tipe ve gecelik fiyat aralığına göre süzülür.</li>
+                    <li><strong>Hafta sonu fiyatı</strong>Cuma ve Cumartesi geceleri ayarlanabilir oranda zamlıdır.</li>
+                    <li><strong>Uzun konaklama indirimi</strong>Belirlenen gece sayısından sonra otomatik indirim.</li>
+                    <li><strong>Müşteri geçmişi</strong>Aynı telefon numarasının bütün rezervasyonları.</li>
+                    <li><strong>Aylık gelir raporu</strong>Gelir gecelere bölünüp her gecenin ayına yazılır.</li>
+                    <li><strong>Grafikler</strong>Masaüstünde Canvas, web'de SVG ile; hazır grafik kütüphanesi yok.</li>
+                    <li><strong>Oda takvimi</strong>Oda × gün ızgarasında bir ayın bütün rezervasyonları.</li>
+                    <li><strong>CSV dışa aktarma</strong>Gelir raporu Excel'de açılacak biçimde kaydedilir.</li>
+                    <li><strong>Güvenli saklama</strong>Şifre özeti, yedek dosya, bozuk dosyadan kurtulma, işlem günlüğü.</li>
+                    <li><strong>Otomatik testler</strong>Çekirdeğin bütün kuralları unittest ile sınanır.</li>
+                    <li><strong>Web sürümü</strong>Aynı Python çekirdeği tarayıcıda çalışır; kurulum gerekmez.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="bolum" id="calistir">
+            <header class="bolum__ust"><span class="bolum__no" aria-hidden="true"></span><h2>Masaüstü uygulamasını çalıştırma</h2></header>
+            <div class="bolum__govde">
+                <div class="yazi"><p>Ödevin asıl teslimi Tkinter masaüstü uygulamasıdır. Çalıştırmak için yalnızca Python gerekir;
+                    Tkinter Python ile birlikte gelir, başka paket kurulmaz.</p></div>
+                <ol class="kurulum">
+                    <li>
+                        <h3>Python'u kurun</h3>
+                        <p>Python 3.10 veya daha yeni bir sürüm yeterlidir. Kurulu olup olmadığını denemek için:</p>
+                        <pre class="komut"><code>py --version</code></pre>
+                    </li>
+                    <li>
+                        <h3>Projeyi indirin</h3>
+                        <p data-repo-yok>Proje klasörünü (ZIP dosyasını açarak) bilgisayarınıza kopyalayın.</p>
+                        <p data-repo-var hidden><a href="#" data-repo-baglantisi>GitHub sayfasından</a> “Code → Download ZIP” ile indirin ya da:</p>
+                        <pre class="komut" data-repo-var hidden><code>git clone <span data-repo-adres></span></code></pre>
+                    </li>
+                    <li>
+                        <h3>Programı başlatın</h3>
+                        <p>Proje klasöründe bir komut satırı açın ve şunu yazın:</p>
+                        <pre class="komut"><code>py main.py</code></pre>
+                        <p class="kucuk">macOS ve Linux'ta komut <code>python3 main.py</code> biçimindedir.</p>
+                    </li>
+                    <li>
+                        <h3>Giriş yapın</h3>
+                        <p>Müşteri paneli şifresizdir. Yönetici girişi için kullanıcı adı <code>admin</code>, şifre <code>beka2026</code>.
+                            İlk açılışta 12 örnek oda kendiliğinden oluşturulur.</p>
+                    </li>
+                    <li>
+                        <h3>Testleri çalıştırın (isteğe bağlı)</h3>
+                        <pre class="komut"><code>py -m unittest discover -s testler -v</code></pre>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="bolum" id="ekranlar" hidden>
+            <header class="bolum__ust"><span class="bolum__no" aria-hidden="true"></span><h2>Masaüstü uygulaması ekran görüntüleri</h2></header>
+            <div class="bolum__govde">
+                <div class="galeri" id="galeri"></div>
+            </div>
+        </section>
+
+        <section class="bolum" id="ekip" hidden>
+            <header class="bolum__ust"><span class="bolum__no" aria-hidden="true"></span><h2>Ekip</h2></header>
+            <div class="bolum__govde">
+                <ul class="ekip" id="ekip-listesi"></ul>
+            </div>
+        </section>
+    </main>
+</div>
+
+<footer class="p-alt">
+    <span class="marka"><svg aria-hidden="true"><use href="#i-yaprak"/></svg>Beka Otel</span>
+    <p>Bilgisayar Programlama II dönem projesi · Mini Otel Rezervasyon Sistemi</p>
+    <nav aria-label="Alt bağlantılar">
+        <a href="index.html">Uygulamayı Aç</a>
+        <a href="#" data-repo-baglantisi hidden>GitHub</a>
+    </nav>
+</footer>
+
+<script src="web/js/sabitler.js"></script>
+<script src="web/js/cekirdek.js"></script>
+<script src="web/js/ekip.js"></script>
+<script src="web/js/proje.js?v=2"></script>
+</body>
+</html>
